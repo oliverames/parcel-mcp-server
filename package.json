@@ -1,6 +1,6 @@
 {
   "name": "@oliverames/mcp-server-for-parcel",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "MCP server for Parcel delivery tracking, with local stdio and hosted Cloudflare support",
   "license": "MIT",
   "author": "Oliver Ames",

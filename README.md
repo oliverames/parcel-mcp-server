@@ -4,7 +4,7 @@
 
 <h1 align="center">Parcel MCP Server</h1>
 
-> **Archived.** I'm not working on this project anymore.
+> **Archived.** This already covers everything in Parcel's documented API, so there was nothing left to build. The hosted connector is offline too.
 
 <p align="center">
   <strong>Ask an AI assistant about your Parcel deliveries, and add new ones</strong>

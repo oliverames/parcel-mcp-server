@@ -1,9 +1,33 @@
-# Parcel MCP Server
+<p align="center">
+  <img src="assets/icon.png" width="96" height="96" alt="Parcel MCP Server">
+</p>
 
-[![CI](https://github.com/oliverames/parcel-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/oliverames/parcel-mcp-server/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@oliverames/mcp-server-for-parcel)](https://www.npmjs.com/package/@oliverames/mcp-server-for-parcel)
+<h1 align="center">Parcel MCP Server</h1>
 
-An MCP server for [Parcel](https://parcelapp.net/) delivery tracking. It covers every field and operation in Parcel's documented external API, provides the daily carrier catalog, and runs through local stdio or a hosted Cloudflare remote connector.
+> **Archived.** I'm not working on this project anymore.
+
+<p align="center">
+  <strong>Ask an AI assistant about your Parcel deliveries, and add new ones</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/oliverames/parcel-mcp-server/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/oliverames/parcel-mcp-server/ci.yml?style=flat-square&color=f5a542&label=CI" alt="CI">
+  </a>
+  <a href="https://www.npmjs.com/package/@oliverames/mcp-server-for-parcel">
+    <img src="https://img.shields.io/npm/v/%40oliverames%2Fmcp-server-for-parcel?style=flat-square&color=f5a542" alt="npm">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-f5a542?style=flat-square" alt="License">
+  </a>
+  <a href="https://www.buymeacoffee.com/oliverames">
+    <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-support-f5a542?style=flat-square&logo=buy-me-a-coffee&logoColor=white" alt="Buy Me a Coffee">
+  </a>
+</p>
+
+---
+
+This is a Model Context Protocol (MCP) server for [Parcel](https://parcelapp.net/) delivery tracking. It covers every field and operation in Parcel's documented external API, provides the daily carrier catalog, and runs through local stdio or a hosted Cloudflare remote connector.
 
 This project is not affiliated with Ivan Pavlov or Parcel.
 
@@ -85,11 +109,11 @@ Each report carries only the error type, a fixed message, stack frames with pack
 
 ## Hosted Cloudflare connector
 
-The `worker/` directory provides an OAuth 2.1 protected Streamable HTTP endpoint at `https://parcel.amesvt.com/mcp`, plus legacy SSE for older clients. During authorization, the connector asks for a Parcel API key, validates it against Parcel, encrypts it with AES-GCM, and stores it per connection. The key never enters the connector's OAuth token or MCP Durable Object state.
+The `worker/` directory provides an OAuth 2.1 protected Streamable HTTP endpoint at `/mcp`, plus legacy SSE for older clients. During authorization, the connector asks for a Parcel API key, validates it against Parcel, encrypts it with AES-GCM, and stores it per connection. The key never enters the connector's OAuth token or MCP Durable Object state.
 
 The connector supports PKCE S256, dynamic client registration, optional write access, origin filtering, separate consent-signing and data-encryption keys, encrypted key deletion, and security headers. See [the deployment guide](docs/hosted-oauth-connector.md).
 
-The production deployment at `parcel.amesvt.com` is private. Cloudflare stores an allowlist containing only the SHA-256 hash of Oliver Ames' Parcel API key, so authorization attempts using any other Parcel key are rejected.
+My own copy at `parcel.amesvt.com` was private and is offline now, so you'll need to deploy the Worker yourself to connect remotely. An allowlist of hashed Parcel API keys controls who can sign in.
 
 ## Development and verification
 
@@ -112,3 +136,20 @@ See [SECURITY.md](SECURITY.md), [the hosted connector privacy notice](docs/priva
 ## License
 
 MIT. Copyright 2026 Oliver Ames.
+
+---
+
+<p align="center">
+  <a href="https://www.buymeacoffee.com/oliverames">
+    <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-support-f5a542?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white" alt="Buy Me a Coffee">
+  </a>
+</p>
+
+<p align="center">
+  <sub>
+    Built by <a href="https://ames.consulting">Oliver Ames</a> in Vermont
+    &bull; <a href="https://github.com/oliverames">GitHub</a>
+    &bull; <a href="https://linkedin.com/in/oliverames">LinkedIn</a>
+    &bull; <a href="https://bsky.app/profile/oliverames.bsky.social">Bluesky</a>
+  </sub>
+</p>

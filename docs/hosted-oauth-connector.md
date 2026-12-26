@@ -31,16 +31,16 @@ npm test
 npm run deploy
 ```
 
-`ALLOWED_PARCEL_KEY_HASHES` is a comma-separated list of lowercase SHA-256 hashes. Set it for every private deployment so only approved Parcel API keys can authorize the connector. The production deployment at `parcel.amesvt.com` contains only Oliver Ames' key hash.
+`ALLOWED_PARCEL_KEY_HASHES` is a comma-separated list of lowercase SHA-256 hashes. Set it for every private deployment so only approved Parcel API keys can authorize the connector. My own copy at `parcel.amesvt.com` allowed only my key and is offline now.
 
 ## Live verification
 
-After deployment:
+After deployment, run these with your own host:
 
 ```bash
-curl -i https://parcel.amesvt.com/health
-curl -i https://parcel.amesvt.com/mcp
-curl -i -H 'Origin: https://hostile.example' https://parcel.amesvt.com/mcp
+curl -i https://parcel.example.com/health
+curl -i https://parcel.example.com/mcp
+curl -i -H 'Origin: https://hostile.example' https://parcel.example.com/mcp
 ```
 
 Expected results are 200 for health, 401 for unauthenticated MCP, and 403 for a hostile browser origin. All responses must include the configured security headers.

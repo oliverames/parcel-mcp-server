@@ -4,18 +4,37 @@
   "description": "MCP server for Parcel delivery tracking, with local stdio and hosted Cloudflare support",
   "license": "MIT",
   "author": "Oliver Ames",
-  "repository": { "type": "git", "url": "git+https://github.com/oliverames/parcel-mcp-server.git" },
-  "bugs": { "url": "https://github.com/oliverames/parcel-mcp-server/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oliverames/parcel-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/oliverames/parcel-mcp-server/issues"
+  },
   "homepage": "https://github.com/oliverames/parcel-mcp-server#readme",
-  "keywords": ["mcp", "model-context-protocol", "parcel", "package-tracking", "delivery-tracking"],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "parcel",
+    "package-tracking",
+    "delivery-tracking"
+  ],
   "type": "module",
   "main": "index.js",
   "bin": {
     "mcp-server-for-parcel": "index.js",
     "parcel-mcp-server": "index.js"
   },
-  "files": ["index.js", "lib/", "scripts/", "assets/icon.png", "docs/"],
-  "engines": { "node": ">=20" },
+  "files": [
+    "index.js",
+    "lib/",
+    "scripts/",
+    "assets/icon.png",
+    "docs/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node index.js",
     "deps:ensure": "node --input-type=module -e \"await import('@modelcontextprotocol/sdk/server/mcp.js')\" >/dev/null 2>&1 || npm ci --silent --no-audit --no-fund",
@@ -34,7 +53,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@sentry/node": "11.9.0",
+    "@sentry/node": "11.29.0",
     "zod": "^4.4.3"
   }
 }
